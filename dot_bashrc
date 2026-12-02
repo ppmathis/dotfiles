@@ -25,3 +25,8 @@ fi
 
 # Run shell-agnostic initialization
 dot_shell_init
+
+# direnv
+if dot_has_cmd direnv; then
+  eval "$(direnv hook bash)"
+fi

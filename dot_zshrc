@@ -27,3 +27,8 @@ dot_shell_init
 # Init shell completions
 autoload -Uz compinit
 compinit
+
+# direnv
+if dot_has_cmd direnv; then
+  eval "$(direnv hook zsh)"
+fi

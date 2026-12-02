@@ -1,6 +1,7 @@
 packages:
   darwin:
     brews:
+      - direnv
       - htop
       - jq
       - starship
