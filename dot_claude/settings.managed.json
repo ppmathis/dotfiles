@@ -6,7 +6,8 @@
     "sessionUrl": false
   },
   "enabledPlugins": {
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "permissions": {
     "defaultMode": "auto"
