@@ -1,0 +1,20 @@
+#!/bin/sh
+# Usage: gh-grant-bot [owner/repo] (defaults to the current repo)
+set -eu
+
+BOT_USER="ppmathis-bot"
+BOT_HOST="nebula"
+
+repo="$(gh repo view ${1:+"$1"} --json nameWithOwner --jq .nameWithOwner)"
+
+# Empty when the bot is already a collaborator
+invitation_id="$(gh api -X PUT "repos/${repo}/collaborators/${BOT_USER}" -f permission=push --jq .id)"
+
+if [ -z "${invitation_id}" ]; then
+  echo "${BOT_USER} already has access to ${repo}"
+  exit 0
+fi
+
+# The bot's own gh login lives on its host
+ssh "${BOT_HOST}" gh api -X PATCH "user/repository_invitations/${invitation_id}" --silent
+echo "${BOT_USER} can now push to ${repo}"
